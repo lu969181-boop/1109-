@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站收藏管理器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">
+                <span class="icon">🔖</span>
+                网站收藏管理器
+            </h1>
+        </header>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索网址、名称或标签..." class="search-input">
+                    <button id="searchBtn" class="btn btn-search">
+                        <span class="icon">🔍</span>
+                        搜索
+                    </button>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button id="addBtn" class="btn btn-primary">
+                    <span class="icon">➕</span>
+                    添加网址
+                </button>
+                <button id="exportBtn" class="btn btn-secondary">
+                    <span class="icon">📤</span>
+                    导出网址
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="bookmarks-container">
+                <div id="bookmarksList" class="bookmarks-list">
+                    <!-- 动态内容将在这里生成 -->
+                </div>
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-icon">📭</div>
+                    <h3>暂无收藏</h3>
+                    <p>点击上方"添加网址"按钮来添加你的第一个收藏</p>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="pagination">
+                <!-- 分页控件将在这里生成 -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加网址</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form id="bookmarkForm" class="modal-body">
+                <input type="hidden" id="bookmarkId">
+                
+                <div class="form-group">
+                    <label for="websiteName">网站名称</label>
+                    <input type="text" id="websiteName" required placeholder="请输入网站名称">
+                </div>
+                
+                <div class="form-group">
+                    <label for="websiteUrl">网址</label>
+                    <input type="url" id="websiteUrl" required placeholder="https://example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="tags">分类标签</label>
+                    <input type="text" id="tags" placeholder="技术, 工具, 学习 (用逗号分隔)">
+                </div>
+                
+                <div id="dateGroup" class="form-group" style="display: none;">
+                    <label for="createdDate">添加日期</label>
+                    <input type="text" id="createdDate" readonly>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" id="cancelBtn" class="btn btn-cancel">取消</button>
+                <button type="submit" id="saveBtn" class="btn btn-primary" form="bookmarkForm">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content confirm-modal">
+            <div class="modal-header">
+                <h3>确认删除</h3>
+                <button class="modal-close" id="confirmModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>确定要删除这个收藏吗？此操作无法撤销。</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="confirmCancelBtn" class="btn btn-cancel">取消</button>
+                <button type="button" id="confirmDeleteBtn" class="btn btn-danger">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>加载中...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
